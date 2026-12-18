@@ -1,0 +1,8 @@
+Package: com.yourrepo.lcbg-tweak
+Name: LiveContainer Background Tweak
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Add custom background support to LiveContainer app
+Maintainer: Your Name
+Depends: firmware (>= 14.0), mobilesubstrate
+BundleID: com.kdt.livecontainer
