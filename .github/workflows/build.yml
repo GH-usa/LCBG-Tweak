@@ -8,24 +8,26 @@ on:
 jobs:
   build:
     name: Build Tweak
-    runs-on: macos-latest
+    runs-on: macos-13
     
     steps:
       - name: Checkout
         uses: actions/checkout@v4
       
-      - name: Install Theos
+      - name: Setup Theos
         run: |
-          brew install make dpkg ldid
-          git clone --depth=1 https://github.com/theos/theos.git $THEOS
+          brew install make dpkg ldid openssl
+          git clone --depth=1 https://github.com/theos/theos.git /Users/runner/theos
+          export THEOS=/Users/runner/theos
           export PATH="$THEOS/bin:$PATH"
-      
-      - name: Download iOS SDK
-        run: |
-          git clone --depth=1 https://github.com/theos/sdks.git $THEOS/sdks
+          cd $THEOS
+          git clone --depth=1 https://github.com/theos/sdks.git sdks
       
       - name: Build Package
+        env:
+          THEOS: /Users/runner/theos
         run: |
+          export PATH="/Users/runner/theos/bin:$PATH"
           make package FINALPACKAGE=1
       
       - name: Upload Artifact
